@@ -1,0 +1,18 @@
+{% extends 'primeraApp/base.html' %}
+{% load static %}
+{% block contenido %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card bg-info-subtle">
+                <img src="{% static 'images/quienessomos.png' %}" alt="imagen de quienes somos" class="card-img-top" width="300">
+                <div class="card-body">
+                    <h5 class="card-title text-center mb-4">Quienes somos</h5>
+                    <p class="card-text">En GameStock somos una plataforma dedicada a la gestión y venta de videojuegos, enfocada en ofrecer una experiencia simple, rápida y eficiente. Nuestro objetivo es facilitar el control de inventario, categorías y plataformas, brindando a los usuarios una forma organizada de administrar sus productos. Nos apasiona el mundo gamer y trabajamos para entregar un sistema moderno, práctico y accesible.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock contenido %}
+    

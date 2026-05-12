@@ -1,0 +1,68 @@
+{% extends 'primeraApp/base.html' %}
+{% load static %}
+
+{% block contenido %}
+<div id="modalOverlay" class="modal-overlay"></div>
+
+<div id="modalAgregar">
+    <div class="container mt-4">
+        <div class="row justify-content-center">
+            <div class="col-md-6"> <!-- ancho adecuado -->
+
+                <div class="card shadow">
+                    <img src="{% static 'images/plataformaza.png' %}" alt="imagen default de la plataforma"
+                        class="card-img-top">
+
+                    <div class="card-body">
+                        <h5 class="card-title text-center mb-4">
+                            <i class="fa-solid fa-plus"></i> Agregar plataforma
+                        </h5>
+
+                        <form method="post" enctype="multipart/form-data" action="{% url 'plataformaEditado' plataforma.id %}">
+                            {% csrf_token %}
+                            {% if form.non_field_errors %}
+                            <div class="alert alert-danger">
+                                {{ form.non_field_errors }}
+                            </div>
+                            {% endif %}
+
+                            <!-- Campo -->
+                            <div class="mb-3">
+                                {{ form.nombre_plataforma.label_tag }}
+                                {{ form.nombre_plataforma }}
+
+                                <div class="invalid-feedback d-block">
+                                    {{ form.nombre_plataforma.errors }}
+                                </div>
+                            </div>
+
+                            <div class="col-4">
+                                <div class="row">
+                                    <div class="col">
+                                        <img src="{{ plataforma.foto.url }}" alt="imagen de una plataforma de videojuegos" width="200" height="auto"
+                                        class="mx-auto my-auto d-block">
+                                        <label for="foto">Fotografia de la Plataforma:</label>
+                                        <input type="file" name="foto" id="foto" class="form-control form-control-sm">
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Botones -->
+                            <div class="d-flex justify-content-between">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fa-solid fa-pen"></i> Modificar
+                                </button>
+
+                                <button type="button" class="btn btn-info" onclick="cerrarModal()">
+                                    Volver
+                                </button>
+                            </div>
+
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock contenido %}

@@ -1,0 +1,7 @@
+pillow
+djangorestframework
+mysqlclient
+crispy-bootstrap5
+django
+cryptography
+django-crispy-forms

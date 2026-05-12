@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="es">
+{% load static %}
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+    <!-- Bootstrap local -->
+    <link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet">
+
+    <link rel="icon" href="{% static 'images/favicon.png' %}" type="image/png">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <title>GameStock</title>
+</head>
+
+<body>
+
+
+    <style>
+        body {
+            background-color: dimgrey;
+        }
+
+
+        footer {
+            text-align: center;
+            padding: 10px;
+            position: relative;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+        }
+
+        .dashboard-card {
+            background: #00fcfc;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+
+        .circulo {
+            width: 140px;
+            height: 140px;
+            background-color: #ffffff;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 45px;
+            font-weight: bold;
+            color: #1E40AF;
+            border: 6px solid #1E40AF;
+            margin: auto;
+        }
+
+        .titulo-widget {
+            font-size: 20px;
+            font-weight: bold;
+            margin-top: 15px;
+            color: #1E40AF;
+        }
+
+        .estrella {
+            font-size: 35px;
+            color: gray;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .estrella:hover,
+        .estrella.selected {
+            color: gold;
+        }
+
+        /* Animación suave */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translate(-50%, -48%);
+            }
+
+            to {
+                opacity: 1;
+                transform: translate(-50%, -50%);
+            }
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.35);
+            /* ligero oscurecimiento */
+            backdrop-filter: blur(8px);
+            /* 🔥 efecto gaussiano */
+            z-index: 998;
+            display: none;
+            /* se mostrará al abrir */
+        }
+
+        #modalAgregar {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80%;
+            max-width: 900px;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 0 25px rgba(0, 0, 0, 0.45);
+            z-index: 999;
+            display: none;
+            height: auto;
+            max-height: 85vh;
+            overflow-y: auto;
+            /* oculto por defecto */
+            animation: fadeIn 0.3s ease-out;
+        }
+    </style>
+
+    <!-- Inicio bloque menú -->
+    {% block menu %}
+    <div class="container">
+        <div class="row">
+            <div class="col">
+
+                <nav class="navbar navbar-expand-lg navbar-dark bg-dark rounded mt-3">
+                    <div class="container-fluid">
+
+                        <a class="navbar-brand text-danger" href="{% url 'inicio' %}">
+                            <i class="fa-solid fa-gamepad"></i> GameStock
+                        </a>
+
+                        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#navbarSupportedContent">
+                            <span class="navbar-toggler-icon"></span>
+                        </button>
+
+                        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+                                <li class="nav-item">
+                                    <a class="nav-link" href="{% url 'inicio' %}">
+                                        <i class="fa-solid fa-house"></i> Inicio
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="{% url 'registrarse' %}">
+                                        <i class="fa-solid fa-house"></i> Registrarse
+                                    </a>
+                                </li>
+
+                                <li class="nav-item">
+                                    <a class="nav-link" href="{% url 'quienessomos' %}">
+                                        <i class="fa-solid fa-circle-question"></i> Quienes somos
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="{% url 'ver_carrito' %}">
+                                        <i class="fa-solid fa-cart-shopping"></i>Ver carrito
+                                    </a>
+                                </li>
+
+                                <li class="nav-item dropdown">
+                                    <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+                                        <i class="fa-solid fa-gear"></i> Mantenedores
+                                    </a>
+
+                                    <ul class="dropdown-menu">
+                                        <li>
+                                            <a class="dropdown-item" href="{% url 'agregar_videojuego' %}">
+                                                <i class="fa-solid fa-plus"></i> Videojuegos
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a class="dropdown-item" href="{% url 'agregar_categoria' %}">
+                                                <i class="fa-solid fa-circle-plus"></i> Categorías
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a class="dropdown-item" href="{% url 'agregar_plataforma' %}">
+                                                <i class="fa-brands fa-steam"></i> Plataformas
+                                            </a>
+                                        </li>
+
+
+                                        <li>
+                                            <a class="dropdown-item" href="{% url 'agregar_movimientos' %}"><i
+                                                    class="fa-solid fa-arrow-trend-up"></i> Movimientos</a>
+                                        </li>
+                                    </ul>
+                                </li>
+
+                                <li class="nav-item dropdown">
+                                    <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+                                        <i class="fa-solid fa-list"></i> Listados
+                                    </a>
+
+                                    <ul class="dropdown-menu">
+                                        <li>
+                                            <a class="dropdown-item" href="{% url 'listar_videojuego' %}">
+                                                <i class="fa-solid fa-plus"></i> Listado Videojuegos
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a class="dropdown-item" href="{% url 'listar_categoria' %}">
+                                                <i class="fa-solid fa-circle-plus"></i> Listado Categorias
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a class="dropdown-item" href="{% url 'listar_plataforma' %}">
+                                                <i class="fa-brands fa-steam"></i> Listado Plataformas
+                                            </a>
+                                        </li>
+
+                                        <li>
+                                            <a class="dropdown-item" href="{% url 'listar_movimientos' %}">
+                                                <i class="fa-solid fa-arrow-trend-up"></i> Listado Movimientos
+                                            </a>
+                                        </li>
+
+
+
+                                    </ul>
+                                </li>
+
+                            </ul>
+
+                            <!--Inicio de Sesion-->
+
+                            {% if user.is_authenticated %}
+                            <li class="nav-item">
+                                <a class="nav-link text-warning" aria-disabled="true">
+                                 Bienvenido: <b>{{ user.username|default:"Usuario" }} {{ user.last_name|default:"" }}</b>
+                                    Grupos:
+                                    {% if user.groups.exists %}
+                                    {% for group in user.groups.all %}
+                                    <span>{{ group.name }}</span>{% if not forloop.last %}, {% endif %}
+                                    {% endfor %}
+                                    {% else %}
+                                    Sin grupo asignado
+                                    {% endif %}
+                                </a>
+                            </li>
+                            <form method="post" action="{% url 'logout' %}" style="display:inline;">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-danger">
+                                    <i class="bi bi-box-arrow-in-left"></i> Cerrar sesión
+                                </button>
+                            </form>
+                            {% else %}
+                            <li class="nav-item">
+                                <a class="btn btn-success" href="{% url 'login' %}" aria-disabled="true"><i
+                                        class="bi bi-box-arrow-in-left"></i>Iniciar Sesion</a>
+                            </li>
+                            {% endif %}
+
+                            <!--Fin de Inicio de Sesion-->
+<div class="position-relative ms-3">
+
+    <form method="get" class="d-flex" action="{% url 'listar_videojuego' %}">
+        <input id="buscador"
+               class="form-control me-2"
+               type="search"
+               name="search"
+               placeholder="Buscar juego"
+               autocomplete="off"
+               value="{{ request.GET.search }}">
+               
+        <button class="btn btn-outline-light" type="submit">
+            <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+    </form>
+
+    <!-- Resultados en vivo -->
+    <div id="resultados"
+         class="list-group position-absolute w-100 mt-1"
+         style="z-index: 1000;"></div>
+
+</div>
+                        </div>
+                    </div>
+                </nav>
+
+            </div>
+        </div>
+    </div>
+    {% endblock menu %}
+    <!-- Fin bloque menú -->
+
+
+    <!-- Inicio bloque contenido -->
+    {% block contenido %}
+    {% endblock contenido %}
+    <!-- Fin bloque contenido -->
+
+    <!--Inicio bloque js-->
+    {% block js %}
+<script>
+const input = document.getElementById('buscador'); //declarando la variable input del objeto pide el elemento por su id buscador
+const resultados = document.getElementById('resultados'); //declarando la variable resultados con su objeto pide  el elemento por su id resultados
+
+input.addEventListener('keyup', function() { //el input agrega un escuchador de eventos  del tecleo al escribir en una funcion
+    let query = input.value; //declarando la variable consulta con una entrada de su valor
+
+    if (query.length < 2) { //si la consulta tiene un largo menor a 2 caracteres
+        resultados.innerHTML = ""; //no se cargaran resultados en el HTML
+        return;//retornandolo
+    }
+
+    fetch(`/buscar-videojuegos/?search=${query}`)//buscando la consulta de busqueda
+        .then(response => response.json()) //entonces la respuesta es igual o mayor a la respuesta del dato la consulta 
+        .then(data => {  //entonces la data es mayor o igual la carga de los resultados del template  vacio
+            resultados.innerHTML = "";
+
+            data.resultados.forEach(item => { //la data de  los resultados hace un recorrido por su elemento  del dato del navegador  igual o mayor  cargando los resultados del template  asignados  por el detalle del articulo por el id y el nombre del videojuego
+                resultados.innerHTML += ` 
+                    <a href="/detalle_videojuego/${item.id}/" 
+                       class="list-group-item list-group-item-action">
+                        ${item.nombre_videojuego}
+                    </a>
+                `;
+            });
+        });
+});
+</script>
+    <script>
+        // 🔹 CALIFICACIÓN
+        let calificaciones = JSON.parse(localStorage.getItem("calificaciones")) || []; // declarando la variable calificaciones  a travez de una traduccion de lenguaje  del almacentamiento local pide el articulo por la variable calificaciones o su listado de data vacio
+
+        function guardarCalificacion() { // creando la funcion guardar calificacion
+            let select = document.getElementById("calificacion"); //declarando la variable select  del objeto pide el elemento por su id calificacion
+
+            if (!select) return; //si no hay consulta de listar datos lo retorna
+
+            let valor = parseInt(select.value); // declarando la variable valor  y traducciondo el lenguaje de js a sql con un select.value para listar los valores como como entero
+
+            calificaciones.push(valor); //agregando de las calificaciones sus valores
+            localStorage.setItem("calificaciones", JSON.stringify(calificaciones));//del almacenamiento local guarda los datos del navegador las calificaciones y convirtiendo en un string la data de las calificaciones
+
+            let promedio = calificaciones.reduce((a, b) => a + b, 0) / calificaciones.length;//declarando el promedio de las calificaciones en un incremeto donde a es el acumulador y b es el valor actual  y a + b es la accion acumulacion y 0 es donde comienza dividiendo las calificaciones por el largo o longitud
+
+            document.getElementById("promedio").textContent = promedio.toFixed(1); //el objeto pide el elemento por su id promedio cuando el contenido de texto es igual al promedio terminado en un decimal
+        }
+
+
+        
+    </script>
+
+    </script>
+    {% if abrir_modal %} 
+    <script>//si se abre el modal
+        document.addEventListener("DOMContentLoaded", function () { //el objeto agrega un escuchador de evento cuando el objeto cargue su contenido en una funcion al abrir el modal
+            abrirModal();
+        });
+
+        let tiempo = 120;//declarando la variable tiempo con un total de 120 segundos
+        const timer = document.getElementById("timer"); //declarando la variable timer  pidiendo el objeto por su id timer
+
+        if (timer) { //si el tiempo declata el intervalo con el cual se asigna el objeto a travez de
+            const intervalo = setInterval(() => {
+
+                let minutos = Math.floor(tiempo / 60); //declarando los minutos con una operacion matematica de redondeo del tiempo divido por 60 segundos
+                let segundos = tiempo % 60; //declarando  los segundos por el tiempo en un 60 porciento
+
+                timer.textContent = //cuando el tiempo con el contenido de su texto se carguen los minutos con sus string cuando se hagan 2 click empieza desde 0 segundos a correr el contador al igual que los segundos
+                    `${minutos.toString().padStart(2, '0')}:${segundos.toString().padStart(2, '0')}`;
+
+                if (tiempo <= 0) { //si el tiempo es menot o igual a 0
+                    clearInterval(intervalo); //se limpia el intervalo con la constante intervalo
+                    timer.textContent = "00:00"; //con el contenido del contador desde el comienzo se resetea a 0 segundos y empieza denuevo el contador
+                    return;//retornando 
+                }
+
+                tiempo--;//devolviendo el valor actual y restandolo en uno
+
+            }, 1000);//intervalo de 1000 segundos
+        }
+        document.addEventListener("DOMContentLoaded", function () { //el objeto agrega un escuchador de eventos cuando el objeto cargue su contenido en una funcion
+            document.querySelectorAll('.toast').forEach(toastEl => { //el objeto realiza un consulta  de listar datos osea todos  a travez de un toast o mensaje emergente  recorriendo una lista del elemento de toast
+                new bootstrap.Toast(toastEl, { delay: 4000 }).show(); //creando la instancia de boostrap con un mensaje emergente a trazez del elemeto con una demora de 4000 
+            });
+        });
+
+    </script>
+
+
+
+
+
+    {% endif %}
+
+    <script>
+
+
+        document.addEventListener("DOMContentLoaded", function () { //el objeto agrega un escuchador de eventos cuando el contenido del objeto se esta cargando en una funcion 
+
+            let tiempo = 120; //declarando la variable tiempo con un valor igual a 120 segundos
+            const timer = document.getElementById("timer"); //declarando la constante timer donde el objeto pide  por su id  timer
+
+            if (!timer) return; // evita errores en otras páginas  si  no hay tiempo lo retorna 
+
+            const intervalo = setInterval(() => { //declarando la constante intervalo asigando un intervalo como objeto
+
+                let minutos = Math.floor(tiempo / 60); //declarando la variable minutos  redondeando el tiempo divido por 60 segundos
+                let segundos = tiempo % 60; //declarando la variable segundos con un tiempo de un 60 porciento
+
+                timer.textContent = //la constante timer con el texto de contenido  por minutos cargando el string  al hacer 2  clicks y comienze el contador desde 0  al igual que los segundos
+                    `${minutos.toString().padStart(2, '0')}:${segundos.toString().padStart(2, '0')}`;
+
+                if (tiempo <= 0) { //si el tiempo es menor o igual a 0 
+                    clearInterval(intervalo); //se limpia la constanste del intervalo de tiempo 
+                    timer.textContent = "00:00";//se resetea y vuelve el contador a 0 segundos desde el comienzo
+                    return;//retornando el tiempo 
+                }
+
+                tiempo--; //devolviendo el valor actual y luego lo resta
+
+            }, 1000);//intervalo de 1000 
+
+        });
+
+
+    </script>
+
+    <script>
+        function abrirModal() {  
+            let overlay = document.getElementById("modalOverlay"); //declarando la variable overlay pidiendo el objeto por el id modal overlay
+            let modal = document.getElementById("modalAgregar"); //declarando la variable modal  pidiendo el objeto por el id modal
+
+            if (overlay) overlay.style.display = "block"; //si el overlay con su estilo  se muestra por un bloque
+            if (modal) modal.style.display = "block"; //si el modal con su estilo se muestra por un bloque
+        }
+
+        function cerrarModal() {
+            let overlay = document.getElementById("modalOverlay"); //declarando la variable overlay pidiendo el objeto por su id modal overlay
+            let modal = document.getElementById("modalAgregar");  //declarando la variable modal pidiendo  el objeto por su id modal agregar
+            if (overlay) overlay.style.display = "none";  //si la variable del overlay  esta con su estilo de muestra pero vacio se cierra el modal
+        }
+    </script>
+ {% endblock js %}
+    <!--Fin bloque js-->
+
+    <!----Inicio de bloque footer-->
+{% block footer %}
+<footer class="mt-auto py-4 bg-azul border-top">
+    <div class="container">
+        <div class="row align-items-center">
+
+            <!-- 📍 Columna izquierda -->
+            <div class="col-md-8 text-center text-md-start mb-3 mb-md-0">
+                <h5>Datos de contacto:</h5>
+
+                <div class="mb-3">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3459.3254253217515!2d-71.25238572358957!3d-29.883722423843512!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9691b585316dc177%3A0xa03d79bf6863c15b!2sMario%20Meza%20Quiroz%201756%2C%201732515%20La%20Serena%2C%20Coquimbo!5e0!3m2!1ses!2scl!4v1775945670025!5m2!1ses!2scl" 
+                        width="100%" 
+                        height="200" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy">
+                    </iframe>
+                </div>
+
+                <strong>🎮 GameStock</strong> |
+                <a href="{% url 'quienessomos' %}" class="text-decoration-none me-2">
+                    Política de Privacidad
+                </a>
+                <a href="#" class="text-decoration-none">
+                    Política de Cookies
+                </a>
+            </div>
+
+            <!-- 🌐 Redes sociales -->
+            <div class="col-md-4 text-center text-md-end">
+                <a href="https://www.facebook.com/sebastian.flores.75839923"  class="text-dark me-3">
+                    <i class="fab fa-facebook fa-lg"></i>
+                </a>
+                <a href="#" class="text-dark me-3">
+                    <i class="fab fa-instagram fa-lg"></i>
+                </a>
+                <a href="#" class="text-dark">
+                    <i class="fab fa-twitter fa-lg"></i>
+                </a>
+            </div>
+
+        </div>
+    </div>
+</footer>
+{% endblock footer %}
+    <!--Fin del bloque footer-->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>

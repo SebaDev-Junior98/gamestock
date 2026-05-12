@@ -1,0 +1,59 @@
+{% extends 'primeraApp/base.html' %}
+{% load static %}
+
+{% block contenido %}
+<div id="modalOverlay" class="modal-overlay"></div>
+
+<div id="modalAgregar">
+    <div class="container mt-4">
+        <div class="row justify-content-center">
+            <div class="col-md-6"> <!-- más ancho para que se vea bien -->
+
+                <div class="card shadow">
+                    <img src="{% static 'images/categoriavideojuego.png' %}" alt="imagen del mantenedor categoria"
+                        class="card-img-top">
+
+                    <div class="card-body">
+                        <h5 class="card-title text-center mb-4">
+                            <i class="fa-solid fa-plus"></i> Agregar categoría
+                        </h5>
+
+                        <form method="post" action="{% url 'categoriaEditado' categoria.id %}">
+                            {% csrf_token %}
+
+                            {% if form.non_field_errors %}
+                            <div class="alert alert-danger">
+                                {{ form.non_field_errors }}
+                            </div>
+                            {% endif %}
+
+                            <!-- Campo nombre -->
+                            <div class="mb-3">
+                                {{ form.nombre_categoria.label_tag }}
+                                {{ form.nombre_categoria }}
+
+                                <div class="invalid-feedback d-block">
+                                    {{ form.nombre_categoria.errors }}
+                                </div>
+                            </div>
+
+                            <!-- Botones -->
+                            <div class="d-flex justify-content-between">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fa-solid fa-pen"></i>Modificar
+                                </button>
+
+                                <button type="button" class="btn btn-info" onclick="cerrarModal()">
+                                    Volver
+                                </button>
+                            </div>
+
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock contenido %}

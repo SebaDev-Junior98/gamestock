@@ -1,0 +1,53 @@
+{% extends 'primeraApp/base.html' %}
+{% block footer %}
+{% endblock footer %}
+    
+{% block contenido %}
+<div id="modalOverlay" class="modal-overlay"></div>
+<div id="modalAgregar">
+<div class="container">
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <a class="btn btn-primary" href="{% url 'agregar_categoria' %}">
+                    <i class="fa-solid fa-plus"></i>
+                </a>
+            </div>
+        </div>
+            <div class="card shadow">
+                <div class="card-body">
+                    <h5 class="card-title text-center mb-4"><i class="fa-solid fa-list"></i>Listado de Categoria</h5>
+                    <table class="table table-striped table-primary table-bordered table-active table-hover">
+                        <thead
+                            class="table table-striped table-warning table-bordered table-active table-borderless table-hover">
+
+                            <tr>
+                                <th>#</th>
+                                <th>Categoria</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for categoria in categorias %}
+                            <tr>
+                                <td>{{ forloop.counter }}</td>
+                                <td>{{ categoria.nombre_categoria }}</td>
+                                <td>
+                                    <a class="btn btn-primary" href="{% url 'editarCategoria' categoria.id %}"><i class="fa-solid fa-pen-to-square"></i>Editar</a>
+                                    <a class="btn btn-danger" href="{% url 'eliminarCategoria' categoria.id %}"><i class="fa-solid fa-trash-can"></i>Eliminar</a>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                        </tbody>
+
+                    </table>
+
+                     <div class="mb-3">
+                        <button type="button"   class="btn btn-primary" onclick="cerrarModal()"><i class="fa-solid fa-arrow-left"></i>Cerrar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+{% endblock contenido %}

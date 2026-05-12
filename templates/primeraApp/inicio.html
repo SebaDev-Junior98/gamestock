@@ -1,0 +1,137 @@
+{% extends 'primeraApp/base.html' %}
+
+{% block contenido %}
+
+<div class="container mt-4">
+<h2 class="text-center mb-4">Dashboard Sistema de Videojuegos</h2>
+
+<!-- MÉTRICAS -->
+<div class="row g-4">
+
+    <div class="col-md-3">
+        <div class="dashboard-card text-center">
+            <div class="circulo">
+                <span>{{ videojuegos }}</span>
+            </div>
+            <p>Videojuegos</p>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="dashboard-card text-center">
+            <div class="circulo">
+                <span>{{ categorias }}</span>
+            </div>
+            <p>Categorías</p>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="dashboard-card text-center">
+            <div class="circulo">
+                <span>{{ plataformas }}</span>
+            </div>
+            <p>Plataformas</p>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="dashboard-card text-center">
+            <div class="circulo">
+                <span>{{ movimientos }}</span>
+            </div>
+            <p>Movimientos</p>
+        </div>
+    </div>
+
+</div>
+
+<!-- CALIFICACIÓN -->
+<div class="mt-5 text-center">
+    <h4>Califica el sistema</h4>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form_calificacion.puntuacion }}
+        <button type="submit" name="calificacion_submit" class="btn btn-primary mt-3">
+            Enviar calificación
+        </button>
+    </form>
+</div>
+
+<!-- PROMEDIO -->
+<div class="mt-5 text-center">
+    <h4>Promedio</h4>
+    <div class="circulo mx-auto">
+        <span>{{ promedio }}</span>
+    </div>
+</div>
+
+<!-- COMENTARIOS -->
+<div class="mt-5">
+    <h4>Comentarios</h4>
+
+    <!-- FORM -->
+    <form method="post">
+        {% csrf_token %}
+        {{ form_comentario.texto }}
+        <button type="submit" name="comentario_submit" class="btn btn-success mt-3">
+            Agregar comentario
+        </button>
+    </form>
+
+    <ul class="list-group mt-3">
+    {% for comentario in comentarios %}
+        <li class="list-group-item">
+
+            {% if comentario_editando and comentario.id == comentario_editando.id %}
+
+                <!-- 🟡 EDITANDO -->
+                <form method="POST">
+                    {% csrf_token %}
+                    {{ form.texto }}
+
+                    <button type="submit" class="btn btn-success btn-sm mt-2">
+                        Guardar
+                    </button>
+
+                    <a href="{% url 'inicio' %}" class="btn btn-secondary btn-sm mt-2">
+                        Cancelar
+                    </a>
+                </form>
+
+            {% else %}
+
+                <!-- 🟢 NORMAL -->
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <strong>{{ comentario.usuario.username }}:</strong>
+                        {{ comentario.texto }}
+                    </div>
+
+                    {% if comentario.usuario == request.user %}
+                    <div class="d-flex gap-2">
+                        <a href="{% url 'editarComentario' comentario.id %}" 
+                           class="btn btn-warning btn-sm">
+                            Editar
+                        </a>
+
+                        <a href="{% url 'eliminarComentario' comentario.id %}" 
+                           class="btn btn-danger btn-sm">
+                            Eliminar
+                        </a>
+                    </div>
+                    {% endif %}
+                </div>
+
+            {% endif %}
+
+        </li>
+    {% empty %}
+        <li class="list-group-item text-muted">
+            No hay comentarios
+        </li>
+    {% endfor %}
+</ul>
+
+{% endblock %}

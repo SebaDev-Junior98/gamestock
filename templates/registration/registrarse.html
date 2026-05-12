@@ -1,0 +1,31 @@
+{% extends 'primeraApp/base.html' %}
+{% block menu %}
+{% load crispy_forms_tags %}
+{% endblock menu %}
+{% load static %}
+{% block contenido %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow">
+                <img src="{% static 'images/iniciodesesion.png' %}" alt="imagen del card de inicio de sesion" class="card-img-top" height="300">
+                <div class="card-body">
+                    <h5 class="card-title text-center mb-3">Registrarse</h5>
+                    <form method="post">
+                        {% csrf_token %}
+                        {{ form | crispy }}
+                        <div class="d-flex justify-content-between mt-5">
+                            <button class="btn btn-info" type="submit"><i class="fa-solid fa-floppy-disk"></i>Guardar</button>
+                            <a class="btn btn-info" href="{% url 'inicio' %}"><i class="fa-solid fa-arrow-left"></i>Volver</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+{% endblock contenido %}
+{% block footer %}
+{% endblock footer %}
+    

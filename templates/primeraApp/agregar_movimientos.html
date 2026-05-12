@@ -1,0 +1,86 @@
+{% extends 'primeraApp/base.html' %}
+{% load static %}
+
+{% block contenido %}
+<div id="modalOverlay" class="modal-overlay"></div>
+
+<div id="modalAgregar">
+    <div class="container mt-4">
+        <div class="row justify-content-center">
+            <div class="col-md-6"> <!-- más ancho para que se vea bien -->
+
+                <div class="card shadow">
+                    <img src="{% static 'images/movimientosstock.png' %}" class="card-img-top"
+                        alt="imagen default de movimiento agregar">
+
+                    <div class="card-body">
+                        <h5 class="card-title text-center mb-4">
+                            <i class="fa-solid fa-plus"></i> Agregar movimiento
+                        </h5>
+
+                        <form method="post">
+                            {% csrf_token %}
+                            {% if form.non_field_errors %}
+                            <div class="alert alert-danger">
+                                {{ form.non_field_errors }}
+                            </div>
+                            {% endif %}
+
+                            <!-- FILA 1 -->
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    {{ form.videojuego.label_tag }}
+                                    {{ form.videojuego }}
+                                    <div class="invalid-feedback d-block">
+                                        {{ form.videojuego.errors }}
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    {{ form.cantidad.label_tag }}
+                                    {{ form.cantidad }}
+                                    <div class="invalid-feedback d-block">
+                                        {{ form.cantidad.errors }}
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- FILA 2 -->
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    {{ form.tipo.label_tag }}
+                                    {{ form.tipo }}
+                                    <div class="invalid-feedback d-block">
+                                        {{ form.tipo.errors }}
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    {{ form.fecha.label_tag }}
+                                    {{ form.fecha }}
+                                    <div class="invalid-feedback d-block">
+                                        {{ form.fecha.errors }}
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- BOTONES -->
+                            <div class="d-flex justify-content-between">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fa-solid fa-floppy-disk"></i> Guardar
+                                </button>
+
+                                <button type="button" class="btn btn-info" onclick="cerrarModal()">
+                                    Volver
+                                </button>
+                            </div>
+
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock contenido %}

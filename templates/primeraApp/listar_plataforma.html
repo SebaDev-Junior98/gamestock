@@ -1,0 +1,63 @@
+{% extends 'primeraApp/base.html' %}
+{% block footer %}
+{% endblock footer %}
+{% load static %}
+{% block contenido %}
+<div id="modalOverlay" class="modal-overlay"></div>
+<div id="modalAgregar">
+    <div class="container">
+        <div class="row mb-3">
+            <div class="col-md-6">
+                <a class="btn btn-primary" href="{% url 'agregar_plataforma' %}">
+                    <i class="fa-solid fa-plus"></i>
+                </a>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title text-center mb-4"><i class="fa-solid fa-list"></i>listado Plataformas</h5>
+                    <table
+                    class="table table-striped table-success table-bordered table-active table-hover">
+                <thead
+                    class="table table-striped table-warning table-bordered table-active table-borderless table-hover">
+                    <tr>
+                        <th>#</th>
+                        <th>Plataforma</th>
+                        <th>Fotografia</th>
+                        <th>Acciones</th>
+                    </tr>
+
+                </thead>
+                <tbody>
+                    {% for plataforma in plataformas %}
+                    <tr>
+                        <td>{{ forloop.counter }}</td>
+                        <td>{{ plataforma.nombre_plataforma }}</td>
+                        <td>
+                            {% if plataforma.foto %}
+                            <img src="{{ plataforma.foto.url }}" alt="foto de la plataforma"  width="50" height="auto">
+                            {% else %}
+                            <img src="{% static 'images/plataformavideojuego.png' %}" alt="foto default de la plataforma" width="50" height="auto">
+                            {% endif %}
+                        </td>
+                        <td>
+                            <a class="btn btn-success" href="{% url 'editarPlataforma' plataforma.id %}"><i class="fa-solid fa-pen-to-square"></i>Editar</a>
+                            <a class="btn btn-danger" href="{% url 'eliminarPlataforma' plataforma.id %}"><i class="fa-solid fa-trash-can"></i>Eliminar</a>
+                        </td>
+
+                    </tr>
+                    {% endfor %}
+                </tbody>
+                </table>
+                <div class="mb-3">
+                    <button type="button" class="btn btn-primary" onclick="cerrarModal()"><i
+                            class="fa-solid fa-arrow-left"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+</div>
+
+{% endblock contenido %}

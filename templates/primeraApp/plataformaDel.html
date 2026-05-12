@@ -1,0 +1,25 @@
+{% extends 'primeraApp/base.html' %}
+{% block menu %}
+{% endblock menu %}
+{% block contenido %}
+<div class="row">
+    <div class="col-10 offset-1">
+        <h3>Confirmar Eliminacion de Plataforma</h3>
+        <div class="alert alert-danger h5">
+            Estas seguro que deseas Eliminar a la plataforma
+            {{ plataforma.nombre_plataforma }}?
+        </div>
+        <form method="post">
+            {% csrf_token %}
+            <div class="row">
+                <div class="col">
+                <a href="{% url 'listar_plataforma' %}" class="btn btn-dark"><i class="fa-solid fa-arrow-left-long"></i>Volver al listado</a></div>
+            </div>
+            <div class="col">
+                <button class="btn btn-danger" type="submit"><i class="fa-solid fa-delete-left"></i>Confirmar eliminacion</button>
+            </div>
+        </form>
+    </div>
+</div>   
+{% endblock contenido %}
+    

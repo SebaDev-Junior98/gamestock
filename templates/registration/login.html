@@ -1,0 +1,58 @@
+{% extends 'primeraApp/base.html' %}
+
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% block menu %}
+{% endblock menu %}
+
+{% block contenido %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+
+            <div class="card shadow">
+                <img src="{% static 'images/iniciodesesion.png' %}" 
+                     alt="imagen del card de inicio de sesion"
+                     class="card-img-top" height="300">
+
+                <div class="card-body">
+                    <h5 class="card-title text-center mb-4">Inicio de Sesion</h5>
+
+                    <form method="post">
+                        {% csrf_token %}
+                        {{ form|crispy }}
+
+                        <div class="d-flex justify-content-between mt-3">
+                            <input class="btn btn-danger" type="reset" value="Cancelar">
+                            
+                            <button class="btn btn-primary" type="submit">
+                                <i class="fa-solid fa-circle-check"></i> Confirmar
+                            </button>
+
+                            <a class="btn btn-info" href="{% url 'inicio' %}">
+                                <i class="fa-solid fa-arrow-rotate-left"></i> Volver
+                            </a>
+                        </div>
+
+                        <div class="mb-3 mt-3 text-center">
+                            <a class="text-info" href="{% url 'password_reset' %}">
+                                ¿Olvidaste tu contraseña?
+                            </a>
+                            <hr>
+                            <a class="text-info" href="{% url 'registrarse' %}">
+                                Registrarse
+                            </a>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock contenido %}
+
+{% block footer %}
+{% endblock footer %}

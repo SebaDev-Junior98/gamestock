@@ -1,0 +1,71 @@
+{% extends 'primeraApp/base.html' %}
+
+{% block contenido %}
+<div id="modalOverlay" class="modal-overlay"></div>
+
+<div id="modalAgregar">
+<div class="container mt-4">
+
+    <h3 class="text-center mb-4">
+        <i class="fa-solid fa-cart-shopping"></i> Carrito de Compras
+    </h3>
+
+    <div class="row">
+
+        {% for juego in videojuegos %}
+        <div class="col-md-4 mb-3">
+
+            <div class="card shadow-sm h-100 bg-light">
+
+                <div class="card-body">
+
+                    <h6 class="card-title">
+                        {{ juego.nombre_videojuego }}
+                    </h6>
+
+                    <p class="mb-1">
+                        <strong>Precio:</strong> ${{ juego.precio }}
+                    </p>
+
+                    <p class="mb-1">
+                        <strong>Cantidad:</strong> {{ juego.cantidad }}
+                    </p>
+
+                    <p class="mb-2">
+                        <strong>Subtotal:</strong> ${{ juego.subtotal }}
+                    </p>
+
+                    <hr>
+
+                    <a href="#" class="btn btn-danger btn-sm w-100">
+                        <i class="fa-solid fa-trash"></i> Eliminar
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+        {% endfor %}
+
+    </div>
+
+    <!-- TOTAL -->
+    <div class="card mt-4 shadow">
+        <div class="card-body text-center">
+
+            <h4>Total: ${{ total }}</h4>
+
+            <a href="#" class="btn btn-success mt-2">
+                <i class="fa-solid fa-credit-card"></i> Ir a pagar
+            </a>
+
+        </div>
+    </div>
+
+</div>
+</div>
+{% endblock %}
+{% block footer %}
+{% endblock footer %}
+    
